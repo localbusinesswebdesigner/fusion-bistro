@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fusion Bistro (Pty) Ltd | Premium Catering & Food Supplier</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Global Styles */
+    :root {
+      --primary: #1a365d;      /* Deep navy blue - professional and trustworthy */
+      --secondary: #c45e4c;    /* Terracotta/burgundy - sophisticated and warm */
+      --accent: #d4af37;       /* Gold accent - luxury and quality */
+      --dark: #2d3748;         /* Dark gray-blue - professional */
+      --light: #f8f5f0;        /* Warm off-white - clean and elegant */
+      --gray: #718096;         /* Medium gray - professional text */
+      --white: #ffffff;        /* Pure white */
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.6;
+      color: var(--dark);
+      overflow-x: hidden;
+      background-color: var(--white);
+    }
+    
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+    
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: var(--white);
+      padding: 14px 32px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      letter-spacing: 0.5px;
+    }
+    
+    .btn:hover {
+      background: var(--secondary);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    
+    .btn-secondary {
+      background: var(--accent);
+      color: var(--primary);
+    }
+    
+    .btn-secondary:hover {
+      background: var(--secondary);
+      color: var(--white);
+    }
+    
+    section {
+      padding: 80px 0;
+    }
+    
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+      position: relative;
+    }
+    
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background: var(--accent);
+    }
+    
+    /* Header Styles */
+    header {
+      background: linear-gradient(rgba(26, 54, 93, 0.8), rgba(26, 54, 93, 0.8)), 
+                  url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+      color: var(--white);
+      text-align: center;
+      padding: 140px 20px;
+      position: relative;
+    }
+    
+    .logo {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--white);
+      z-index: 100;
+    }
+    
+    .logo span {
+      color: var(--accent);
+    }
+    
+    header h1 {
+      font-size: 3.5rem;
+      color: var(--white);
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    }
+    
+    header p {
+      font-size: 1.5rem;
+      max-width: 700px;
+      margin: 0 auto 30px;
+      font-weight: 300;
+    }
+    
+    /* Navigation */
+    nav {
+      background: var(--primary);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+    }
+    
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+    }
+    
+    .nav-logo {
+      display: none;
+    }
+    
+    .nav-menu {
+      display: flex;
+      list-style: none;
+    }
+    
+    .nav-menu li {
+      padding: 20px 0;
+    }
+    
+    .nav-menu a {
+      color: var(--white);
+      text-decoration: none;
+      padding: 20px 18px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      letter-spacing: 0.5px;
+    }
+    
+    .nav-menu a:hover {
+      background: var(--accent);
+      color: var(--primary);
+    }
+    
+    .hamburger {
+      display: none;
+      cursor: pointer;
+      color: var(--white);
+      font-size: 24px;
+    }
+    
+    /* About Section */
+    .about-content {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+    }
+    
+    .about-text {
+      flex: 1;
+    }
+    
+    .about-text p {
+      margin-bottom: 20px;
+      color: var(--dark);
+      line-height: 1.8;
+    }
+    
+    .about-image {
+      flex: 1;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+    }
+    
+    .about-image:hover {
+      transform: translateY(-5px);
+    }
+    
+    .about-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    
+    .about-image:hover img {
+      transform: scale(1.03);
+    }
+    
+    /* Products Section */
+    .products {
+      background: var(--light);
+    }
+    
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+    
+    .product-card {
+      background: var(--white);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+    
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    
+    .product-image {
+      height: 220px;
+      overflow: hidden;
+    }
+    
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .product-card:hover .product-image img {
+      transform: scale(1.1);
+    }
+    
+    .product-info {
+      padding: 25px;
+      text-align: center;
+    }
+    
+    .product-info h3 {
+      color: var(--primary);
+      margin-bottom: 12px;
+      font-size: 1.4rem;
+    }
+    
+    .product-info p {
+      color: var(--gray);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    
+    /* Services Section */
+    .services-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+    
+    .service-box {
+      background: var(--white);
+      padding: 35px 30px;
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      text-align: center;
+      transition: transform 0.3s ease;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+    
+    .service-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+    }
+    
+    .service-icon {
+      font-size: 42px;
+      color: var(--secondary);
+      margin-bottom: 20px;
+    }
+    
+    .service-box h3 {
+      margin-bottom: 15px;
+      color: var(--primary);
+    }
+    
+    .service-box p {
+      color: var(--gray);
+      line-height: 1.6;
+    }
+    
+    /* Gallery Section */
+    .gallery {
+      background: var(--light);
+    }
+    
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    
+    .gallery-item {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      height: 260px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+    
+    .gallery-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(26, 54, 93, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+    
+    /* Testimonials Section */
+    .testimonials-container {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+    }
+    
+    .testimonial {
+      background: var(--white);
+      padding: 35px 40px;
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      margin: 20px 0;
+      position: relative;
+      border-left: 4px solid var(--accent);
+    }
+    
+    .testimonial:before {
+      content: '"';
+      font-size: 60px;
+      color: var(--accent);
+      position: absolute;
+      top: 15px;
+      left: 20px;
+      line-height: 1;
+      opacity: 0.2;
+    }
+    
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 20px;
+      padding-left: 30px;
+      color: var(--dark);
+      line-height: 1.8;
+    }
+    
+    .testimonial-author {
+      font-weight: 600;
+      color: var(--secondary);
+      text-align: right;
+    }
+    
+    /* Contact Section */
+    .contact-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 50px;
+    }
+    
+    .contact-info {
+      margin-bottom: 30px;
+    }
+    
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+    
+    .contact-icon {
+      width: 55px;
+      height: 55px;
+      background: var(--primary);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 18px;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      width: 100%;
+      padding: 16px;
+      margin-bottom: 20px;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 16px;
+      transition: border-color 0.3s ease;
+    }
+    
+    .contact-form input:focus,
+    .contact-form textarea:focus,
+    .contact-form select:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(196, 94, 76, 0.1);
+    }
+    
+    .contact-form textarea {
+      min-height: 160px;
+      resize: vertical;
+    }
+    
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: var(--white);
+      padding: 70px 0 25px;
+    }
+    
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    
+    .footer-logo {
+      font-size: 26px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: var(--white);
+    }
+    
+    .footer-logo span {
+      color: var(--accent);
+    }
+    
+    .footer-about p {
+      color: rgba(255,255,255,0.7);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    
+    .footer-social {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .footer-social a {
+      color: var(--white);
+      font-size: 20px;
+      transition: color 0.3s ease;
+    }
+    
+    .footer-social a:hover {
+      color: var(--accent);
+    }
+    
+    .footer-links h4,
+    .footer-newsletter h4 {
+      margin-bottom: 20px;
+      position: relative;
+      padding-bottom: 10px;
+      color: var(--white);
+    }
+    
+    .footer-links h4:after,
+    .footer-newsletter h4:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 2px;
+      background: var(--accent);
+    }
+    
+    .footer-links ul {
+      list-style: none;
+    }
+    
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+    
+    .footer-links a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+    
+    .footer-newsletter p {
+      color: rgba(255,255,255,0.7);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    
+    .newsletter-form {
+      display: flex;
+      margin-top: 20px;
+    }
+    
+    .newsletter-form input {
+      flex: 1;
+      padding: 14px;
+      border: none;
+      border-radius: 4px 0 0 4px;
+      font-family: inherit;
+    }
+    
+    .newsletter-form button {
+      background: var(--accent);
+      color: var(--primary);
+      border: none;
+      padding: 0 18px;
+      border-radius: 0 4px 4px 0;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+    
+    .newsletter-form button:hover {
+      background: var(--secondary);
+      color: var(--white);
+    }
+    
+    .copyright {
+      text-align: center;
+      padding-top: 25px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.6);
+    }
+    
+    .credit a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      header h1 {
+        font-size: 2.8rem;
+      }
+      
+      .about-content {
+        flex-direction: column;
+      }
+      
+      .about-image {
+        order: -1;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .nav-menu {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        background: var(--primary);
+        width: 100%;
+        height: calc(100vh - 70px);
+        flex-direction: column;
+        transition: all 0.3s ease;
+      }
+      
+      .nav-menu.active {
+        left: 0;
+      }
+      
+      .nav-menu li {
+        padding: 0;
+      }
+      
+      .nav-menu a {
+        display: block;
+        padding: 20px;
+        text-align: center;
+      }
+      
+      .hamburger {
+        display: block;
+      }
+      
+      .nav-logo {
+        display: block;
+        font-size: 20px;
+        font-weight: bold;
+        color: var(--white);
+      }
+      
+      .logo {
+        display: none;
+      }
+      
+      header {
+        padding: 120px 20px;
+      }
+      
+      header h1 {
+        font-size: 2.2rem;
+      }
+      
+      header p {
+        font-size: 1.2rem;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      section {
+        padding: 60px 0;
+      }
+      
+      .section-title {
+        font-size: 1.8rem;
+      }
+      
+      .btn {
+        padding: 12px 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">Fusion <span>Bistro</span></div>
+    <h1>Exquisite Catering Experiences</h1>
+    <p>Premium catering services for corporate events, weddings, and special occasions in Centurion and beyond</p>
+    <a href="#contact" class="btn">Get a Quote</a>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="container nav-container">
+      <div class="nav-logo">Fusion <span>Bistro</span></div>
+      <ul class="nav-menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="hamburger">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Fusion Bistro</h2>
+      <div class="about-content">
+        <div class="about-text">
+          <p>Fusion Bistro (Pty) Ltd is a premier food supplier and catering company based in Centurion. We specialize in creating exceptional culinary experiences for corporate functions, government events, weddings, and private celebrations.</p>
+          <p>Our team of experienced chefs and event coordinators pride themselves on attention to detail, creative menu planning, and impeccable service. From intimate gatherings to large-scale events serving 500+ guests, we deliver quality and excellence every time.</p>
+          <p>Our commitment to using fresh, locally-sourced ingredients and crafting dishes that delight both the eyes and palate has made us a trusted name in the catering industry.</p>
+          <a href="#contact" class="btn">Inquire About Our Services</a>
+        </div>
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1555244162-803834f70033?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Fusion Bistro Chef Preparing Food">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section id="products" class="products">
+    <div class="container">
+      <h2 class="section-title">Our Signature Offerings</h2>
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Gourmet Wraps">
+          </div>
+          <div class="product-info">
+            <h3>Gourmet Wrap Meals</h3>
+            <p>Chicken or beef strip wraps served with fresh juice and water. Perfect for meetings and corporate events.</p>
+            <a href="#contact" class="btn btn-secondary">Request Quote</a>
+          </div>
+        </div>
+        
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Executive Meat Platter">
+          </div>
+          <div class="product-info">
+            <h3>Executive Meat Platters</h3>
+            <p>Premium selection of meats and accompaniments for corporate events and special occasions.</p>
+            <a href="#contact" class="btn btn-secondary">Request Quote</a>
+          </div>
+        </div>
+        
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1559620192-032c4bc4674e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Sweet Treats Platter">
+          </div>
+          <div class="product-info">
+            <h3>Sweet Treats Platters</h3>
+            <p>Assortment of decadent desserts and pastries for any occasion. Customizable to your preferences.</p>
+            <a href="#contact" class="btn btn-secondary">Request Quote</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">Our Services</h2>
+      <div class="services-container">
+        <div class="service-box">
+          <div class="service-icon">
+            <i class="fas fa-building"></i>
+          </div>
+          <h3>Corporate Catering</h3>
+          <p>Professional catering for meetings, conferences, and corporate events with tailored menus to impress clients and staff.</p>
+        </div>
+        
+        <div class="service-box">
+          <div class="service-icon">
+            <i class="fas fa-heart"></i>
+          </div>
+          <h3>Wedding Catering</h3>
+          <p>Memorable culinary experiences for your special day, from intimate ceremonies to grand receptions.</p>
+        </div>
+        
+        <div class="service-box">
+          <div class="service-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <h3>Private Events</h3>
+          <p>Birthdays, anniversaries, and celebrations crafted with personalized menus and exceptional service.</p>
+        </div>
+        
+        <div class="service-box">
+          <div class="service-icon">
+            <i class="fas fa-utensils"></i>
+          </div>
+          <h3>Prepacked Meals</h3>
+          <p>Convenient and delicious meals for workshops, training sessions, and funeral gatherings.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="gallery">
+    <div class="container">
+      <h2 class="section-title">Our Work</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Coffee Break Setup">
+          <div class="gallery-overlay">
+            <i class="fas fa-search-plus fa-2x"></i>
+          </div>
+        </div>
+        
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Buffet Setup">
+          <div class="gallery-overlay">
+            <i class="fas fa-search-plus fa-2x"></i>
+          </div>
+        </div>
+        
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Plated Meal">
+          <div class="gallery-overlay">
+            <i class="fas fa-search-plus fa-2x"></i>
+          </div>
+        </div>
+        
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1481833761820-0509d3217039?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Event Setup">
+          <div class="gallery-overlay">
+            <i class="fas fa-search-plus fa-2x"></i>
+          </div>
+        </div>
+        
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Dessert Table">
+          <div class="gallery-overlay">
+            <i class="fas fa-search-plus fa-2x"></i>
+          </div>
+        </div>
+        
+        <div class="gallery-item">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlFFJJ2OAalCvempUMhIsubZjTLM8ZFQcKRg&s" alt="Chef Preparing Food">
+          <div class="gallery-overlay">
+            <i class="fas fa-search-plus fa-2x"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials">
+    <div class="container">
+      <h2 class="section-title">What Our Clients Say</h2>
+      <div class="testimonials-container">
+        <div class="testimonial">
+          <p class="testimonial-text">Fusion Bistro provided exceptional catering for our corporate year-end function. The food was exquisite, presentation was impeccable, and service was outstanding. Our guests are still complimenting us on the menu choices weeks later.</p>
+          <p class="testimonial-author">- Fanie Mahlangu, CEO at TechSolutions</p>
+        </div>
+        
+        <div class="testimonial">
+          <p class="testimonial-text">Nosipho and her team went above and beyond for our wedding day. The attention to detail, flexibility with our menu requests, and professional service made our special day even more memorable. Highly recommend!</p>
+          <p class="testimonial-author">- Njabulo Ngwenya, Bride</p>
+        </div>
+        
+        <div class="testimonial">
+          <p class="testimonial-text">We've used Fusion Bistro for several corporate events and they consistently deliver quality food and excellent service. Their ability to accommodate dietary restrictions and last-minute changes is impressive.</p>
+          <p class="testimonial-author">- Katlego Makine, Events Manager at Innovate Ltd</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Get In Touch</h2>
+      <div class="contact-container">
+        <div class="contact-info">
+          <h3>Contact Information</h3>
+          <div class="contact-detail">
+            <div class="contact-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div>
+              <h4>Address</h4>
+              <p>3568 Blackwattle Cres, Centurion, 0157</p>
+            </div>
+          </div>
+          
+          <div class="contact-detail">
+            <div class="contact-icon">
+              <i class="fas fa-phone-alt"></i>
+            </div>
+            <div>
+              <h4>Phone</h4>
+              <p>078 692 0433</p>
+            </div>
+          </div>
+          
+          <div class="contact-detail">
+            <div class="contact-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div>
+              <h4>Email</h4>
+              <p>info@fusionbistro.co.za</p>
+            </div>
+          </div>
+          
+          <div class="contact-detail">
+            <div class="contact-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div>
+              <h4>Business Hours</h4>
+              <p>Monday-Friday: 8:00 AM - 6:00 PM</p>
+              <p>Saturday: 9:00 AM - 2:00 PM</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="contact-form">
+          <h3>Request a Custom Quote</h3>
+          <form id="cateringForm">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <input type="tel" placeholder="Your Phone">
+            <select required>
+              <option value="" disabled selected>Event Type</option>
+              <option>Corporate Event</option>
+              <option>Wedding</option>
+              <option>Private Party</option>
+              <option>Funeral</option>
+              <option>Other</option>
+            </select>
+            <input type="date" placeholder="Event Date">
+            <textarea placeholder="Tell us about your event and any special requirements" required></textarea>
+            <button type="submit" class="btn">Request Quote</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-container">
+        <div class="footer-about">
+          <div class="footer-logo">Fusion <span>Bistro</span></div>
+          <p>Premium catering services for corporate events, weddings, and special occasions in Centurion and beyond.</p>
+          <div class="footer-social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#products">Our Products</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-newsletter">
+          <h4>Newsletter</h4>
+          <p>Subscribe to our newsletter for updates on special offers and new menus.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Your Email Address">
+            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="copyright">
+        <p>&copy; 2025 Fusion Bistro (Pty) Ltd. All Rights Reserved.</p>
+        <p class="credit">Website by <a href="https://localbusinesswebdesigner.github.io/" target="_blank" rel="noopener noreferrer">LocalBusinessWebdesign</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Navigation
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+    
+    hamburger.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+    
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+      });
+    });
+    
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Form submission
+    const contactForm = document.getElementById('cateringForm');
+    
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      // In a real implementation, you would send the form data to a server here
+      alert('Thank you for your inquiry! We will prepare a custom quote and contact you soon.');
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
